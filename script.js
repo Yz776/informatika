@@ -166,6 +166,65 @@
     $$('.js-domain').forEach((el) => { el.textContent = host || 'ahsangresik.me'; });
   }
 
+
+  function initScrollProgress() {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  function initSpotlight() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    $$('.proj-row').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  function initCountUp() {
+    const nums = $$('.sb-item b');
+    if (!nums.length || !('IntersectionObserver' in window)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        const el = entry.target;
+        const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+        if (!m) return;
+        const target = +m[1], suffix = m[2], t0 = performance.now(), dur = 900;
+        const tick = (t) => {
+          const p = Math.min((t - t0) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    nums.forEach((n) => io.observe(n));
+  }
+
+  function initCopyEmail() {
+    $$('a[href^="mailto:"]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const email = a.getAttribute('href').slice(7);
+        navigator.clipboard?.writeText(email).catch(() => {});
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     applyHostIdentity();
     fillDomainLabels();
@@ -175,5 +234,9 @@
     initCertFilters();
     initCertModal();
     initSmoothAnchor();
+    initScrollProgress();
+    initSpotlight();
+    initCountUp();
+    initCopyEmail();
   });
 })();
