@@ -77,7 +77,8 @@ Site ini cocok untuk GitHub Pages, Cloudflare Pages, Netlify, Vercel, atau hosti
 
 ## 📞 Kontak
 
-- WhatsApp: +62 851-6860-1283
+- Grup WhatsApp Bot: https://chat.whatsapp.com/ByftfgOvVlsCnQRSujQvNz?s=cl&p=a&iam=2
+- Email: admin@kangwifi.eu.org
 - Instagram: @ahsanazmibp
 - LinkedIn: Mohammad Ahsan Al Ghoni
 - GitHub: @Yz776
