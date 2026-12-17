@@ -24,10 +24,13 @@ backend, game realtime, aplikasi edukasi, dan platform streaming web publik.
 
 ## 🚀 Project Aktif
 
-- **Catur Online** — https://catur.kangwifi.eu.org
+- **Bot WhatsApp (Go)** — 225+ command, dicoba lewat grup WhatsApp bot
+- **AM Web — Render Engine** — https://am.kangwifi.eu.org
+- **Wotanime** — https://wotanime.my.id (juga https://kangwifi.eu.org)
+- **JJ CapCut — Render Template** — https://cc.kangwifi.eu.org
+- **Kangwifi Mail — SMTP & Webmail Sendiri** — https://webmail.kangwifi.eu.org
 - **Al-Quran Digital** — https://alquran.kangwifi.eu.org
-- **TTT Online** — https://ttt.kangwifi.eu.org
-- **WotAnime** — https://www.wotanime.my.id (APK: `wotanime-v1.1.apk`)
+- **KFAI — Agentic Assistant** — https://kfai-nextjs.vercel.app
 - **YouTube Tanpa Iklan** — https://yt.kangwifi.eu.org
 
 ## 📚 Sertifikat
