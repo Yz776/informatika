@@ -30,7 +30,6 @@ backend, game realtime, aplikasi edukasi, dan platform streaming web publik.
 - **JJ CapCut — Render Template** — https://cc.kangwifi.eu.org
 - **Kangwifi Mail — SMTP & Webmail Sendiri** — https://webmail.kangwifi.eu.org
 - **Al-Quran Digital** — https://alquran.kangwifi.eu.org
-- **KFAI — Agentic Assistant** — https://kfai-nextjs.vercel.app
 - **YouTube Tanpa Iklan** — https://yt.kangwifi.eu.org
 
 ## 📚 Sertifikat
